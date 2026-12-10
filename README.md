@@ -1,1 +1,0 @@
-# nexastore-capstone-project-web-dev.

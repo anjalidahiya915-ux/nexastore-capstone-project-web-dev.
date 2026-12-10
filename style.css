@@ -1,0 +1,4173 @@
+
+/* =====================================
+   NEXASTORE - GLOBAL VARIABLES
+===================================== */
+
+:root {
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --secondary: #818cf8;
+    --background: #0b1120;
+    --card: #151f32;
+    --surface: #111827;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --border: #334155;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --font: 'Poppins', sans-serif;
+    --radius: 0.75rem;
+    --transition: all 0.25s ease;
+    --container: 1400px;
+}
+
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 12rem;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a,
+input {
+    transition: var(--transition);
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--background);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* =====================================
+   2. ACCESSIBILITY
+===================================== */
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary);
+    color: var(--background);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* =====================================
+   3. ANNOUNCEMENT BAR
+===================================== */
+
+.announcement-bar {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    color: white;
+    text-align: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.announcement-bar i {
+    color: #fde047;
+    margin-right: 0.3rem;
+}
+
+/* =====================================
+   4. MAIN HEADER
+===================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 17, 32, 0.97);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    max-width: var(--container);
+    margin: auto;
+    padding: 1.2rem 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* =====================================
+   5. LOGO
+===================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.logo-white {
+    color: var(--text);
+}
+
+.logo:hover {
+    transform: scale(1.03);
+}
+
+/* =====================================
+   6. SEARCH BAR
+===================================== */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    max-width: 550px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.search-bar:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+}
+
+.search-bar input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    padding: 0.85rem 1rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+}
+
+.search-bar input::placeholder {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.search-bar button {
+    background: var(--primary);
+    color: var(--background);
+    border: none;
+    padding: 0.85rem 1.3rem;
+    font-size: 1rem;
+}
+
+.search-bar button:hover {
+    background: var(--secondary);
+}
+
+/* =====================================
+   7. HEADER ACTIONS
+===================================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header-actions a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.header-actions i {
+    font-size: 1.25rem;
+}
+
+.header-actions a:hover {
+    color: var(--primary);
+}
+
+.cart-count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--primary);
+    color: var(--background);
+
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* =====================================
+   8. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.nav-container {
+    max-width: var(--container);
+    margin: auto;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    display: block;
+    position: relative;
+    padding: 1rem 0;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+
+    background: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Hot Deals */
+
+.sale-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    color: var(--warning);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sale-link:hover {
+    color: var(--primary);
+}
+
+/* =====================================
+   9. MOBILE MENU
+===================================== */
+
+.menu-toggle,
+.menu-button {
+    display: none;
+}
+
+.menu-button {
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+/* =====================================
+   10. TEMPORARY WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    min-height: 65vh;
+    padding: 3rem 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.welcome-section h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+/* =====================================
+   11. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .header-container {
+        gap: 1rem;
+    }
+
+    .header-actions {
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1.3rem;
+    }
+
+    .header-actions a > span:not(.cart-count) {
+        display: none;
+    }
+}
+
+/* =====================================
+   12. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        flex-wrap: wrap;
+        padding: 1rem 5%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .logo i {
+        font-size: 1.7rem;
+    }
+
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .search-bar {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 0.8rem 5%;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .menu-toggle:focus-visible + .menu-button {
+        outline: 2px solid var(--primary);
+        outline-offset: 5px;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 0;
+        order: 3;
+        padding-top: 1rem;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        padding: 0.9rem 0;
+    }
+
+    .menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .announcement-extra {
+        display: none;
+    }
+
+    .sale-link {
+        margin-left: auto;
+    }
+}
+
+/* =====================================
+   13. SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .logo i {
+        font-size: 1.5rem;
+    }
+
+    .header-actions {
+        gap: 0.8rem;
+    }
+
+    .header-actions i {
+        font-size: 1.1rem;
+    }
+
+    .announcement-bar {
+        font-size: 0.7rem;
+    }
+
+    .welcome-section {
+        min-height: 55vh;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* =====================================
+   14. REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =====================================
+   15. HERO SECTION
+===================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 40%,
+            rgba(56, 189, 248, 0.12),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            rgba(129, 140, 248, 0.08),
+            transparent 40%
+        ),
+        var(--background);
+
+    padding: 6rem 5%;
+}
+
+.hero-container {
+    max-width: var(--container);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+}
+
+/* =====================================
+   16. HERO CONTENT
+===================================== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    animation: fadeSlideUp 0.9s ease both;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.55rem 1.1rem;
+
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+
+    color: var(--primary);
+    border-radius: 50px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 1.5rem;
+
+    animation: badgePulse 3s ease-in-out infinite;
+}
+
+.hero-badge i {
+    color: #fde047;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+
+    margin-bottom: 1.5rem;
+}
+
+.hero-content h1 span {
+    display: block;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: var(--muted);
+
+    font-size: 1rem;
+    line-height: 1.9;
+
+    margin-bottom: 2rem;
+}
+
+/* =====================================
+   17. BUTTONS
+===================================== */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-bottom: 3rem;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.95rem 1.8rem;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #60a5fa
+    );
+
+    color: var(--background);
+
+    box-shadow: 0 8px 25px
+        rgba(56, 189, 248, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 35px
+        rgba(56, 189, 248, 0.35);
+}
+
+.btn-primary:hover i {
+    transform: translateX(4px);
+}
+
+.btn-primary i {
+    transition: var(--transition);
+}
+
+.btn-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--background);
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   18. HERO STATISTICS
+===================================== */
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item strong {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* =====================================
+   19. HERO VISUAL
+===================================== */
+
+.hero-visual {
+    position: relative;
+    min-width: 0;
+
+    padding: 1rem;
+
+    animation: fadeSlideRight 1s ease both;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 75%;
+    height: 75%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(56, 189, 248, 0.18);
+    filter: blur(100px);
+
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 1.5rem;
+
+    box-shadow: 0 20px 60px
+        rgba(0, 0, 0, 0.4);
+}
+
+.hero-image {
+    width: 100%;
+    height: 450px;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.hero-image-wrapper:hover .hero-image {
+    transform: scale(1.05);
+}
+
+.hero-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(11, 17, 32, 0.05),
+        rgba(11, 17, 32, 0.35)
+    );
+
+    pointer-events: none;
+}
+
+/* =====================================
+   20. FLOATING CARDS
+===================================== */
+
+.floating-card {
+    position: absolute;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    padding: 1rem 1.2rem;
+
+    background: rgba(21, 31, 50, 0.95);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+
+    box-shadow: 0 10px 30px
+        rgba(0, 0, 0, 0.3);
+
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.discount-card {
+    top: -10px;
+    right: -15px;
+}
+
+.quality-card {
+    bottom: -10px;
+    left: -15px;
+
+    animation-delay: 1.5s;
+}
+
+.floating-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--primary);
+
+    border-radius: 0.75rem;
+    font-size: 1.2rem;
+
+    flex-shrink: 0;
+}
+
+.quality-card .floating-icon {
+    color: var(--success);
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.floating-card span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.floating-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* =====================================
+   21. STORE BENEFITS
+===================================== */
+
+.store-benefits {
+    padding: 2rem 5%;
+
+    background: var(--surface);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.benefits-container {
+    max-width: var(--container);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.benefit-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1.2rem;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+}
+
+.benefit-card:hover {
+    background: var(--card);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.benefit-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+
+    border-radius: 0.8rem;
+    font-size: 1.5rem;
+
+    flex-shrink: 0;
+}
+
+.benefit-content h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.benefit-content p {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* =====================================
+   22. KEYFRAME ANIMATIONS
+===================================== */
+
+@keyframes fadeSlideUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideRight {
+
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes floatCard {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes badgePulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0
+            rgba(56, 189, 248, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 20px
+            rgba(56, 189, 248, 0.25);
+    }
+}
+
+/* =====================================
+   23. HERO TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .hero {
+        padding: 4rem 5%;
+    }
+
+    .hero-container {
+        gap: 2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-image {
+        height: 380px;
+    }
+
+    .hero-stats {
+        gap: 1.3rem;
+    }
+
+    .benefits-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================
+   24. HERO MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 3rem 5%;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .discount-card {
+        right: 0;
+    }
+
+    .quality-card {
+        left: 0;
+    }
+
+    .benefits-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* =====================================
+   25. SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+        padding: 2.5rem 5%;
+    }
+
+    .hero-badge {
+        font-size: 0.65rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-stats {
+        gap: 1rem;
+    }
+
+    .stat-item strong {
+        font-size: 1.5rem;
+    }
+
+    .stat-item span {
+        font-size: 0.65rem;
+    }
+
+    .hero-image {
+        height: 270px;
+    }
+
+    .floating-card {
+        padding: 0.65rem 0.8rem;
+        gap: 0.5rem;
+    }
+
+    .floating-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .floating-card strong {
+        font-size: 0.75rem;
+    }
+
+    .floating-card span {
+        font-size: 0.6rem;
+    }
+}
+
+/* =====================================
+   26. COMMON SECTION STYLES
+===================================== */
+
+.section {
+    padding: 5rem 5%;
+}
+
+.section-container {
+    max-width: var(--container);
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+}
+
+.section-heading h2 span {
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+/* =====================================
+   27. PRODUCT CATEGORIES
+===================================== */
+
+.categories-section {
+    background: var(--background);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 2rem 0.75rem;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+
+    transition: var(--transition);
+}
+
+.category-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+
+    border-radius: 1rem;
+    font-size: 1.8rem;
+
+    margin-bottom: 1.2rem;
+
+    transition: var(--transition);
+}
+
+.category-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.category-card p {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+
+    box-shadow: 0 10px 30px
+        rgba(56, 189, 248, 0.1);
+}
+
+.category-card:hover .category-icon {
+    background: var(--primary);
+    color: var(--background);
+    transform: scale(1.1);
+}
+
+
+/* =====================================
+   28. PRODUCT SECTION LAYOUT
+===================================== */
+
+.products-section {
+    background: var(--surface);
+}
+
+.shop-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    position: relative;
+}
+
+
+/* =====================================
+   29. FILTER SIDEBAR
+===================================== */
+
+.filter-sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.filter-heading {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-heading h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.filter-heading i {
+    color: var(--primary);
+    margin-right: 0.4rem;
+}
+
+.filter-group {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-group h4 {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    color: var(--muted);
+    font-size: 0.8rem;
+
+    padding: 0.65rem 0.5rem;
+    border-radius: 0.4rem;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-group label::before {
+    content: "";
+
+    width: 14px;
+    height: 14px;
+
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.filter-group label span {
+    margin-left: auto;
+    font-size: 0.7rem;
+}
+
+.filter-group label:hover {
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.filter-note {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.filter-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.price-range {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+}
+
+
+/* =====================================
+   30. SIDEBAR PROMOTION
+===================================== */
+
+.filter-promotion {
+    margin-top: 1.5rem;
+    padding: 1.2rem 0.75rem;
+
+    background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.12),
+        rgba(129, 140, 248, 0.12)
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 0.75rem;
+    text-align: center;
+}
+
+.filter-promotion i {
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+.filter-promotion h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.filter-promotion p {
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.filter-promotion a {
+    display: block;
+    padding: 0.65rem 0.5rem;
+
+    background: var(--primary);
+    color: var(--background);
+
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.filter-promotion a:hover {
+    background: var(--secondary);
+}
+
+
+/* =====================================
+   31. PRODUCT GRID
+===================================== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    border-color: var(--primary);
+
+    box-shadow: 0 15px 35px
+        rgba(0, 0, 0, 0.3);
+}
+
+
+/* =====================================
+   32. PRODUCT IMAGES
+===================================== */
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+    background: #1e293b;
+}
+
+.product-image img {
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+
+    background: var(--success);
+    color: #052e16;
+
+    padding: 0.3rem 0.65rem;
+
+    border-radius: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   33. CSS-ONLY WISHLIST
+===================================== */
+
+.wishlist-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(11, 17, 32, 0.9);
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.wishlist-button input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.wishlist-button:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.wishlist-button input:checked + i {
+    color: var(--danger);
+}
+
+.wishlist-button:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   34. PRODUCT CONTENT
+===================================== */
+
+.product-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem;
+}
+
+.product-category {
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    margin-bottom: 0.4rem;
+}
+
+.product-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-bottom: 1rem;
+    margin-top: auto;
+}
+
+.product-rating span {
+    color: #fbbf24;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.product-rating small {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+
+    margin-bottom: 1.2rem;
+}
+
+.product-price strong {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.product-price del {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* =====================================
+   35. ADD TO CART BUTTON
+===================================== */
+
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    width: 100%;
+    padding: 0.85rem 0.5rem;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #60a5fa
+    );
+
+    color: var(--background);
+    border: none;
+    border-radius: 0.6rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-to-cart:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 20px
+        rgba(56, 189, 248, 0.25);
+}
+
+
+/* =====================================
+   36. CSS-ONLY CATEGORY FILTERING
+===================================== */
+
+.filter-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Hide products outside selected category */
+
+#filter-audio:checked
+~ .products-grid
+.product-card:not(.audio),
+
+#filter-smartphones:checked
+~ .products-grid
+.product-card:not(.smartphones),
+
+#filter-computers:checked
+~ .products-grid
+.product-card:not(.computers),
+
+#filter-wearables:checked
+~ .products-grid
+.product-card:not(.wearables),
+
+#filter-gaming:checked
+~ .products-grid
+.product-card:not(.gaming),
+
+#filter-accessories:checked
+~ .products-grid
+.product-card:not(.accessories) {
+    display: none;
+}
+
+/* Selected filter styling */
+
+#filter-all:checked
+~ .filter-sidebar label[for="filter-all"],
+
+#filter-audio:checked
+~ .filter-sidebar label[for="filter-audio"],
+
+#filter-smartphones:checked
+~ .filter-sidebar label[for="filter-smartphones"],
+
+#filter-computers:checked
+~ .filter-sidebar label[for="filter-computers"],
+
+#filter-wearables:checked
+~ .filter-sidebar label[for="filter-wearables"],
+
+#filter-gaming:checked
+~ .filter-sidebar label[for="filter-gaming"],
+
+#filter-accessories:checked
+~ .filter-sidebar label[for="filter-accessories"] {
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.1);
+    font-weight: 600;
+}
+
+/* Selected radio indicator */
+
+#filter-all:checked
+~ .filter-sidebar label[for="filter-all"]::before,
+
+#filter-audio:checked
+~ .filter-sidebar label[for="filter-audio"]::before,
+
+#filter-smartphones:checked
+~ .filter-sidebar label[for="filter-smartphones"]::before,
+
+#filter-computers:checked
+~ .filter-sidebar label[for="filter-computers"]::before,
+
+#filter-wearables:checked
+~ .filter-sidebar label[for="filter-wearables"]::before,
+
+#filter-gaming:checked
+~ .filter-sidebar label[for="filter-gaming"]::before,
+
+#filter-accessories:checked
+~ .filter-sidebar label[for="filter-accessories"]::before {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: inset 0 0 0 3px var(--card);
+}
+
+/* Keyboard accessibility */
+
+#filter-all:focus-visible
+~ .filter-sidebar label[for="filter-all"],
+
+#filter-audio:focus-visible
+~ .filter-sidebar label[for="filter-audio"],
+
+#filter-smartphones:focus-visible
+~ .filter-sidebar label[for="filter-smartphones"],
+
+#filter-computers:focus-visible
+~ .filter-sidebar label[for="filter-computers"],
+
+#filter-wearables:focus-visible
+~ .filter-sidebar label[for="filter-wearables"],
+
+#filter-gaming:focus-visible
+~ .filter-sidebar label[for="filter-gaming"],
+
+#filter-accessories:focus-visible
+~ .filter-sidebar label[for="filter-accessories"] {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   37. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .shop-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-sidebar {
+        padding: 1rem;
+    }
+
+    .product-image img {
+        height: 200px;
+    }
+}
+
+
+/* =====================================
+   38. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 3rem 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 2rem;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .category-card {
+        padding: 1.5rem;
+    }
+
+    .shop-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sidebar {
+        width: 100%;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image img {
+        height: 280px;
+    }
+
+    .filter-promotion {
+        display: none;
+    }
+}
+
+
+/* =====================================
+   39. SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-heading p {
+        font-size: 0.85rem;
+    }
+
+    .category-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+    }
+
+    .product-image img {
+        height: 220px;
+    }
+
+    .product-content {
+        padding: 1rem;
+    }
+
+    .product-content h3 {
+        font-size: 1rem;
+    }
+
+    .product-price strong {
+        font-size: 1.2rem;
+    }
+}
+
+/* =====================================
+   40. CART QUANTITY STATE CONTROLS
+===================================== */
+
+.cart-state {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+    transition: none;
+}
+
+.product-card {
+    position: relative;
+}
+
+.cart-controls {
+    width: 100%;
+}
+
+.quantity-state {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+
+/* =====================================
+   41. QUANTITY BUTTONS
+===================================== */
+
+.quantity-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 0.6rem;
+
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.quantity-btn:hover {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.minus-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.quantity-value {
+    flex: 1;
+    text-align: center;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.disabled-btn {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* =====================================
+   42. DISPLAY SELECTED QUANTITY
+===================================== */
+
+#headphones-0:checked
+~ .product-content .state-0,
+
+#headphones-1:checked
+~ .product-content .state-1,
+
+#headphones-2:checked
+~ .product-content .state-2,
+
+#headphones-3:checked
+~ .product-content .state-3,
+
+#headphones-4:checked
+~ .product-content .state-4,
+
+#headphones-5:checked
+~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   43. CART KEYBOARD ACCESSIBILITY
+===================================== */
+
+.cart-state:focus-visible
+~ .product-content .cart-controls {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 0.6rem;
+}
+
+
+/* =====================================
+   44. QUANTITY CONTROL ANIMATION
+===================================== */
+
+.quantity-state {
+    animation: quantityAppear 0.2s ease;
+}
+
+@keyframes quantityAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================
+   45. CART MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .quantity-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .quantity-value {
+        font-size: 1.1rem;
+    }
+}
+/* =====================================
+   46. CART SCROLL AND LAYOUT FIX
+===================================== */
+
+.cart-controls {
+    min-height: 48px;
+    margin-top: auto;
+}
+
+.cart-controls .quantity-state {
+    min-height: 48px;
+}
+
+.cart-controls .add-to-cart {
+    min-height: 48px;
+    transform: none;
+}
+
+.cart-controls .add-to-cart:hover {
+    transform: none;
+}
+
+.quantity-btn {
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* Cart controls: NexaBuds X1 */
+
+#earbuds-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#earbuds-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#earbuds-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#earbuds-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#earbuds-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#earbuds-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaPhone X Pro */
+
+#smartphone-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#smartphone-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#smartphone-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#smartphone-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#smartphone-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#smartphone-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaTab Air */
+
+#tablet-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#tablet-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#tablet-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#tablet-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#tablet-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#tablet-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaBook Pro */
+
+#laptop-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#laptop-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#laptop-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#laptop-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#laptop-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#laptop-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaView 27 */
+
+#monitor-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#monitor-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#monitor-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#monitor-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#monitor-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#monitor-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaWatch Ultra */
+
+#smartwatch-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#smartwatch-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#smartwatch-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#smartwatch-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#smartwatch-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#smartwatch-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaFit Band */
+
+#fitness-band-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#fitness-band-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#fitness-band-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#fitness-band-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#fitness-band-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#fitness-band-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaKeys RGB */
+
+#keyboard-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#keyboard-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#keyboard-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#keyboard-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#keyboard-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#keyboard-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaMouse G7 */
+
+#mouse-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#mouse-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#mouse-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#mouse-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#mouse-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#mouse-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaBass 360 */
+
+#speaker-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#speaker-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#speaker-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#speaker-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#speaker-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#speaker-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* Cart controls: NexaPower 20K */
+
+#powerbank-0:checked ~ .product-content .state-0 {
+    display: flex;
+}
+
+#powerbank-1:checked ~ .product-content .state-1 {
+    display: flex;
+}
+
+#powerbank-2:checked ~ .product-content .state-2 {
+    display: flex;
+}
+
+#powerbank-3:checked ~ .product-content .state-3 {
+    display: flex;
+}
+
+#powerbank-4:checked ~ .product-content .state-4 {
+    display: flex;
+}
+
+#powerbank-5:checked ~ .product-content .state-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   47. SHOPPING CART SECTION
+===================================== */
+
+.shopping-cart-section {
+    background: var(--background);
+}
+
+.shopping-cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.cart-items-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.cart-panel-heading {
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-panel-heading h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cart-panel-heading i {
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+
+/* =====================================
+   48. EMPTY SHOPPING CART
+===================================== */
+
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.empty-cart-icon {
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+
+    border-radius: 50%;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-cart h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-cart p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* =====================================
+   49. SHOPPING CART ITEMS
+===================================== */
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cart-item {
+    display: none;
+    align-items: center;
+    gap: 1.25rem;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+
+    padding: 1rem;
+    margin-top: 1rem;
+
+    transition: border-color 0.25s ease;
+    animation: cartItemAppear 0.3s ease;
+}
+
+.cart-item:hover {
+    border-color: var(--primary);
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: #1e293b;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-category {
+    color: var(--primary);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.cart-item-details h3 {
+    font-size: 1rem;
+    margin: 0.3rem 0;
+}
+
+.cart-item-price {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cart-item-price small {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+
+/* =====================================
+   50. CART QUANTITY DISPLAY
+===================================== */
+
+.cart-item-quantity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cart-quantity-label {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.cart-qty {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+
+    border-radius: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   51. ORDER SUMMARY
+===================================== */
+
+.order-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.order-summary h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.order-summary h3 i {
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.summary-row strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.summary-total strong {
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+.checkout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    padding: 1rem;
+
+    border: none;
+    border-radius: 0.6rem;
+
+    background: var(--primary);
+    color: var(--background);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkout-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secure-checkout {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 1rem;
+}
+
+.secure-checkout i {
+    color: var(--success);
+}
+
+
+/* =====================================
+   52. CART ANIMATION
+===================================== */
+
+@keyframes cartItemAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cart-item {
+        animation: none;
+    }
+
+}
+
+
+/* =====================================
+   53. CART RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .shopping-cart-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .cart-item-image {
+        width: 80px;
+        height: 80px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .shopping-cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-items-panel,
+    .order-summary {
+        padding: 1rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 0.8rem;
+    }
+
+    .cart-item-image {
+        width: 70px;
+        height: 70px;
+    }
+
+    .cart-item-details h3 {
+        font-size: 0.9rem;
+    }
+
+    .cart-item-price {
+        font-size: 1rem;
+    }
+
+    .cart-item-quantity {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .empty-cart {
+        padding: 2.5rem 0.5rem;
+    }
+
+}
+
+
+/* =====================================
+   54. DYNAMIC SHOPPING CART
+===================================== */
+
+
+/* PRODUCT 1 - HEADPHONES */
+
+body:has(input[name="headphones-quantity"]:checked:not(#headphones-0))
+.cart-item-headphones {
+    display: flex;
+}
+
+
+/* PRODUCT 2 - EARBUDS */
+
+body:has(input[name="earbuds-quantity"]:checked:not(#earbuds-0))
+.cart-item-earbuds {
+    display: flex;
+}
+
+
+/* PRODUCT 3 - SMARTPHONE */
+
+body:has(input[name="smartphone-quantity"]:checked:not(#smartphone-0))
+.cart-item-smartphone {
+    display: flex;
+}
+
+
+/* PRODUCT 4 - TABLET */
+
+body:has(input[name="tablet-quantity"]:checked:not(#tablet-0))
+.cart-item-tablet {
+    display: flex;
+}
+
+
+/* PRODUCT 5 - LAPTOP */
+
+body:has(input[name="laptop-quantity"]:checked:not(#laptop-0))
+.cart-item-laptop {
+    display: flex;
+}
+
+
+/* PRODUCT 6 - MONITOR */
+
+body:has(input[name="monitor-quantity"]:checked:not(#monitor-0))
+.cart-item-monitor {
+    display: flex;
+}
+
+
+/* PRODUCT 7 - SMARTWATCH */
+
+body:has(input[name="smartwatch-quantity"]:checked:not(#smartwatch-0))
+.cart-item-smartwatch {
+    display: flex;
+}
+
+
+/* PRODUCT 8 - FITNESS BAND */
+
+body:has(input[name="fitness-band-quantity"]:checked:not(#fitness-band-0))
+.cart-item-fitness-band {
+    display: flex;
+}
+
+
+/* PRODUCT 9 - KEYBOARD */
+
+body:has(input[name="keyboard-quantity"]:checked:not(#keyboard-0))
+.cart-item-keyboard {
+    display: flex;
+}
+
+
+/* PRODUCT 10 - MOUSE */
+
+body:has(input[name="mouse-quantity"]:checked:not(#mouse-0))
+.cart-item-mouse {
+    display: flex;
+}
+
+
+/* PRODUCT 11 - SPEAKER */
+
+body:has(input[name="speaker-quantity"]:checked:not(#speaker-0))
+.cart-item-speaker {
+    display: flex;
+}
+
+
+/* PRODUCT 12 - POWER BANK */
+
+body:has(input[name="powerbank-quantity"]:checked:not(#powerbank-0))
+.cart-item-powerbank {
+    display: flex;
+}
+
+
+/* =====================================
+   55. HEADPHONES QUANTITY
+===================================== */
+
+body:has(#headphones-1:checked) .cart-item-headphones .cart-qty-1,
+body:has(#headphones-2:checked) .cart-item-headphones .cart-qty-2,
+body:has(#headphones-3:checked) .cart-item-headphones .cart-qty-3,
+body:has(#headphones-4:checked) .cart-item-headphones .cart-qty-4,
+body:has(#headphones-5:checked) .cart-item-headphones .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   56. EARBUDS QUANTITY
+===================================== */
+
+body:has(#earbuds-1:checked) .cart-item-earbuds .cart-qty-1,
+body:has(#earbuds-2:checked) .cart-item-earbuds .cart-qty-2,
+body:has(#earbuds-3:checked) .cart-item-earbuds .cart-qty-3,
+body:has(#earbuds-4:checked) .cart-item-earbuds .cart-qty-4,
+body:has(#earbuds-5:checked) .cart-item-earbuds .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   57. SMARTPHONE QUANTITY
+===================================== */
+
+body:has(#smartphone-1:checked) .cart-item-smartphone .cart-qty-1,
+body:has(#smartphone-2:checked) .cart-item-smartphone .cart-qty-2,
+body:has(#smartphone-3:checked) .cart-item-smartphone .cart-qty-3,
+body:has(#smartphone-4:checked) .cart-item-smartphone .cart-qty-4,
+body:has(#smartphone-5:checked) .cart-item-smartphone .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   58. TABLET QUANTITY
+===================================== */
+
+body:has(#tablet-1:checked) .cart-item-tablet .cart-qty-1,
+body:has(#tablet-2:checked) .cart-item-tablet .cart-qty-2,
+body:has(#tablet-3:checked) .cart-item-tablet .cart-qty-3,
+body:has(#tablet-4:checked) .cart-item-tablet .cart-qty-4,
+body:has(#tablet-5:checked) .cart-item-tablet .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   59. LAPTOP QUANTITY
+===================================== */
+
+body:has(#laptop-1:checked) .cart-item-laptop .cart-qty-1,
+body:has(#laptop-2:checked) .cart-item-laptop .cart-qty-2,
+body:has(#laptop-3:checked) .cart-item-laptop .cart-qty-3,
+body:has(#laptop-4:checked) .cart-item-laptop .cart-qty-4,
+body:has(#laptop-5:checked) .cart-item-laptop .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   60. MONITOR QUANTITY
+===================================== */
+
+body:has(#monitor-1:checked) .cart-item-monitor .cart-qty-1,
+body:has(#monitor-2:checked) .cart-item-monitor .cart-qty-2,
+body:has(#monitor-3:checked) .cart-item-monitor .cart-qty-3,
+body:has(#monitor-4:checked) .cart-item-monitor .cart-qty-4,
+body:has(#monitor-5:checked) .cart-item-monitor .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   61. SMARTWATCH QUANTITY
+===================================== */
+
+body:has(#smartwatch-1:checked) .cart-item-smartwatch .cart-qty-1,
+body:has(#smartwatch-2:checked) .cart-item-smartwatch .cart-qty-2,
+body:has(#smartwatch-3:checked) .cart-item-smartwatch .cart-qty-3,
+body:has(#smartwatch-4:checked) .cart-item-smartwatch .cart-qty-4,
+body:has(#smartwatch-5:checked) .cart-item-smartwatch .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   62. FITNESS BAND QUANTITY
+===================================== */
+
+body:has(#fitness-band-1:checked) .cart-item-fitness-band .cart-qty-1,
+body:has(#fitness-band-2:checked) .cart-item-fitness-band .cart-qty-2,
+body:has(#fitness-band-3:checked) .cart-item-fitness-band .cart-qty-3,
+body:has(#fitness-band-4:checked) .cart-item-fitness-band .cart-qty-4,
+body:has(#fitness-band-5:checked) .cart-item-fitness-band .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   63. KEYBOARD QUANTITY
+===================================== */
+
+body:has(#keyboard-1:checked) .cart-item-keyboard .cart-qty-1,
+body:has(#keyboard-2:checked) .cart-item-keyboard .cart-qty-2,
+body:has(#keyboard-3:checked) .cart-item-keyboard .cart-qty-3,
+body:has(#keyboard-4:checked) .cart-item-keyboard .cart-qty-4,
+body:has(#keyboard-5:checked) .cart-item-keyboard .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   64. MOUSE QUANTITY
+===================================== */
+
+body:has(#mouse-1:checked) .cart-item-mouse .cart-qty-1,
+body:has(#mouse-2:checked) .cart-item-mouse .cart-qty-2,
+body:has(#mouse-3:checked) .cart-item-mouse .cart-qty-3,
+body:has(#mouse-4:checked) .cart-item-mouse .cart-qty-4,
+body:has(#mouse-5:checked) .cart-item-mouse .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   65. SPEAKER QUANTITY
+===================================== */
+
+body:has(#speaker-1:checked) .cart-item-speaker .cart-qty-1,
+body:has(#speaker-2:checked) .cart-item-speaker .cart-qty-2,
+body:has(#speaker-3:checked) .cart-item-speaker .cart-qty-3,
+body:has(#speaker-4:checked) .cart-item-speaker .cart-qty-4,
+body:has(#speaker-5:checked) .cart-item-speaker .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   66. POWER BANK QUANTITY
+===================================== */
+
+body:has(#powerbank-1:checked) .cart-item-powerbank .cart-qty-1,
+body:has(#powerbank-2:checked) .cart-item-powerbank .cart-qty-2,
+body:has(#powerbank-3:checked) .cart-item-powerbank .cart-qty-3,
+body:has(#powerbank-4:checked) .cart-item-powerbank .cart-qty-4,
+body:has(#powerbank-5:checked) .cart-item-powerbank .cart-qty-5 {
+    display: flex;
+}
+
+
+/* =====================================
+   67. HIDE EMPTY CART MESSAGE
+===================================== */
+
+body:has(.cart-state:checked:not([id$="-0"]))
+.empty-cart {
+    display: none;
+}
+
+
+/* =====================================
+   68. PREVENT CART SCROLLING ISSUES
+===================================== */
+
+.cart-state {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: 0;
+
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    pointer-events: none;
+    transition: none;
+}
+
+.product-card:hover {
+    transform: none;
+}
+
+.cart-controls {
+    min-height: 48px;
+    margin-top: auto;
+}
+
+.cart-controls .quantity-state {
+    min-height: 48px;
+}
+
+.cart-controls .add-to-cart {
+    min-height: 48px;
+}
+
+.cart-controls .add-to-cart:hover {
+    transform: none;
+}
+
+.quantity-btn {
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* =====================================
+   69. CART QUANTITY CONTROLS
+===================================== */
+
+.cart-item-quantity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.cart-quantity-label {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.cart-item .cart-qty {
+    width: auto;
+    height: auto;
+
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* =====================================
+   70. CART PLUS AND MINUS BUTTONS
+===================================== */
+
+.cart-adjust-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.cart-plus-btn:hover {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.cart-minus-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.cart-adjust-btn:active {
+    opacity: 0.7;
+}
+
+.cart-quantity-number {
+    min-width: 24px;
+    text-align: center;
+
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cart-disabled-btn {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   71. REMOVE PRODUCT BUTTON
+===================================== */
+
+.cart-remove-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.65rem;
+    flex-shrink: 0;
+
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 0.6rem;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.cart-remove-btn i {
+    font-size: 1rem;
+}
+
+.cart-remove-btn span {
+    font-size: 0.65rem;
+    font-weight: 500;
+}
+
+.cart-remove-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+
+/* =====================================
+   72. CART LAYOUT IMPROVEMENTS
+===================================== */
+
+.cart-item {
+    flex-wrap: wrap;
+}
+
+.cart-item-details {
+    flex: 1;
+    min-width: 120px;
+}
+
+.cart-item-quantity {
+    margin-left: auto;
+}
+
+.cart-item .cart-qty {
+    min-height: 36px;
+}
+
+.cart-items-panel {
+    overflow-anchor: none;
+}
+
+
+/* =====================================
+   73. CART SCROLL PREVENTION
+===================================== */
+
+.product-card .cart-state {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    pointer-events: none;
+    transition: none;
+}
+
+.product-card,
+.product-card:hover {
+    transform: none;
+}
+
+.cart-adjust-btn,
+.cart-remove-btn {
+    scroll-margin: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =====================================
+   74. CART TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .cart-item {
+        gap: 0.8rem;
+    }
+
+    .cart-adjust-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .cart-item .cart-qty {
+        gap: 0.4rem;
+    }
+
+    .cart-remove-btn {
+        padding: 0.6rem;
+    }
+}
+
+
+/* =====================================
+   75. CART MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .cart-item {
+        display: none;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 0.9rem;
+    }
+
+    .cart-item-image {
+        width: 65px;
+        height: 65px;
+    }
+
+    .cart-item-details {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .cart-item-quantity {
+        width: auto;
+        flex: 1;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+
+    .cart-item .cart-qty {
+        gap: 0.4rem;
+    }
+
+    .cart-adjust-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cart-quantity-number {
+        font-size: 1rem;
+    }
+
+    .cart-remove-btn {
+        flex-direction: row;
+        padding: 0.6rem;
+    }
+
+    .cart-remove-btn span {
+        display: none;
+    }
+}
+
+/* =====================================
+   76. PRODUCT PRICE VARIABLES
+===================================== */
+
+:root {
+    --price-headphones: 2999;
+    --price-earbuds: 1499;
+    --price-smartphone: 24999;
+    --price-tablet: 18999;
+    --price-laptop: 59999;
+    --price-monitor: 15999;
+    --price-smartwatch: 3499;
+    --price-fitness-band: 1999;
+    --price-keyboard: 2499;
+    --price-mouse: 999;
+    --price-speaker: 2199;
+    --price-powerbank: 1299;
+}
+
+
+/* =====================================
+   77. DEFAULT QUANTITY VARIABLES
+===================================== */
+
+body {
+    --qty-headphones: 0;
+    --qty-earbuds: 0;
+    --qty-smartphone: 0;
+    --qty-tablet: 0;
+    --qty-laptop: 0;
+    --qty-monitor: 0;
+    --qty-smartwatch: 0;
+    --qty-fitness-band: 0;
+    --qty-keyboard: 0;
+    --qty-mouse: 0;
+    --qty-speaker: 0;
+    --qty-powerbank: 0;
+}
+
+
+/* =====================================
+   78. HEADPHONES QUANTITY
+===================================== */
+
+body:has(#headphones-1:checked) {
+    --qty-headphones: 1;
+}
+
+body:has(#headphones-2:checked) {
+    --qty-headphones: 2;
+}
+
+body:has(#headphones-3:checked) {
+    --qty-headphones: 3;
+}
+
+body:has(#headphones-4:checked) {
+    --qty-headphones: 4;
+}
+
+body:has(#headphones-5:checked) {
+    --qty-headphones: 5;
+}
+
+
+/* =====================================
+   79. EARBUDS QUANTITY
+===================================== */
+
+body:has(#earbuds-1:checked) {
+    --qty-earbuds: 1;
+}
+
+body:has(#earbuds-2:checked) {
+    --qty-earbuds: 2;
+}
+
+body:has(#earbuds-3:checked) {
+    --qty-earbuds: 3;
+}
+
+body:has(#earbuds-4:checked) {
+    --qty-earbuds: 4;
+}
+
+body:has(#earbuds-5:checked) {
+    --qty-earbuds: 5;
+}
+
+
+/* =====================================
+   80. SMARTPHONE QUANTITY
+===================================== */
+
+body:has(#smartphone-1:checked) {
+    --qty-smartphone: 1;
+}
+
+body:has(#smartphone-2:checked) {
+    --qty-smartphone: 2;
+}
+
+body:has(#smartphone-3:checked) {
+    --qty-smartphone: 3;
+}
+
+body:has(#smartphone-4:checked) {
+    --qty-smartphone: 4;
+}
+
+body:has(#smartphone-5:checked) {
+    --qty-smartphone: 5;
+}
+
+
+/* =====================================
+   81. TABLET QUANTITY
+===================================== */
+
+body:has(#tablet-1:checked) {
+    --qty-tablet: 1;
+}
+
+body:has(#tablet-2:checked) {
+    --qty-tablet: 2;
+}
+
+body:has(#tablet-3:checked) {
+    --qty-tablet: 3;
+}
+
+body:has(#tablet-4:checked) {
+    --qty-tablet: 4;
+}
+
+body:has(#tablet-5:checked) {
+    --qty-tablet: 5;
+}
+
+
+/* =====================================
+   82. LAPTOP QUANTITY
+===================================== */
+
+body:has(#laptop-1:checked) {
+    --qty-laptop: 1;
+}
+
+body:has(#laptop-2:checked) {
+    --qty-laptop: 2;
+}
+
+body:has(#laptop-3:checked) {
+    --qty-laptop: 3;
+}
+
+body:has(#laptop-4:checked) {
+    --qty-laptop: 4;
+}
+
+body:has(#laptop-5:checked) {
+    --qty-laptop: 5;
+}
+
+
+/* =====================================
+   83. MONITOR QUANTITY
+===================================== */
+
+body:has(#monitor-1:checked) {
+    --qty-monitor: 1;
+}
+
+body:has(#monitor-2:checked) {
+    --qty-monitor: 2;
+}
+
+body:has(#monitor-3:checked) {
+    --qty-monitor: 3;
+}
+
+body:has(#monitor-4:checked) {
+    --qty-monitor: 4;
+}
+
+body:has(#monitor-5:checked) {
+    --qty-monitor: 5;
+}
+
+
+/* =====================================
+   84. SMARTWATCH QUANTITY
+===================================== */
+
+body:has(#smartwatch-1:checked) {
+    --qty-smartwatch: 1;
+}
+
+body:has(#smartwatch-2:checked) {
+    --qty-smartwatch: 2;
+}
+
+body:has(#smartwatch-3:checked) {
+    --qty-smartwatch: 3;
+}
+
+body:has(#smartwatch-4:checked) {
+    --qty-smartwatch: 4;
+}
+
+body:has(#smartwatch-5:checked) {
+    --qty-smartwatch: 5;
+}
+
+
+/* =====================================
+   85. FITNESS BAND QUANTITY
+===================================== */
+
+body:has(#fitness-band-1:checked) {
+    --qty-fitness-band: 1;
+}
+
+body:has(#fitness-band-2:checked) {
+    --qty-fitness-band: 2;
+}
+
+body:has(#fitness-band-3:checked) {
+    --qty-fitness-band: 3;
+}
+
+body:has(#fitness-band-4:checked) {
+    --qty-fitness-band: 4;
+}
+
+body:has(#fitness-band-5:checked) {
+    --qty-fitness-band: 5;
+}
+
+
+/* =====================================
+   86. KEYBOARD QUANTITY
+===================================== */
+
+body:has(#keyboard-1:checked) {
+    --qty-keyboard: 1;
+}
+
+body:has(#keyboard-2:checked) {
+    --qty-keyboard: 2;
+}
+
+body:has(#keyboard-3:checked) {
+    --qty-keyboard: 3;
+}
+
+body:has(#keyboard-4:checked) {
+    --qty-keyboard: 4;
+}
+
+body:has(#keyboard-5:checked) {
+    --qty-keyboard: 5;
+}
+
+
+/* =====================================
+   87. MOUSE QUANTITY
+===================================== */
+
+body:has(#mouse-1:checked) {
+    --qty-mouse: 1;
+}
+
+body:has(#mouse-2:checked) {
+    --qty-mouse: 2;
+}
+
+body:has(#mouse-3:checked) {
+    --qty-mouse: 3;
+}
+
+body:has(#mouse-4:checked) {
+    --qty-mouse: 4;
+}
+
+body:has(#mouse-5:checked) {
+    --qty-mouse: 5;
+}
+
+
+/* =====================================
+   88. SPEAKER QUANTITY
+===================================== */
+
+body:has(#speaker-1:checked) {
+    --qty-speaker: 1;
+}
+
+body:has(#speaker-2:checked) {
+    --qty-speaker: 2;
+}
+
+body:has(#speaker-3:checked) {
+    --qty-speaker: 3;
+}
+
+body:has(#speaker-4:checked) {
+    --qty-speaker: 4;
+}
+
+body:has(#speaker-5:checked) {
+    --qty-speaker: 5;
+}
+
+
+/* =====================================
+   89. POWER BANK QUANTITY
+===================================== */
+
+body:has(#powerbank-1:checked) {
+    --qty-powerbank: 1;
+}
+
+body:has(#powerbank-2:checked) {
+    --qty-powerbank: 2;
+}
+
+body:has(#powerbank-3:checked) {
+    --qty-powerbank: 3;
+}
+
+body:has(#powerbank-4:checked) {
+    --qty-powerbank: 4;
+}
+
+body:has(#powerbank-5:checked) {
+    --qty-powerbank: 5;
+}
+
+
+/* =====================================
+   90. AUTOMATIC PRICE CALCULATIONS
+===================================== */
+
+body {
+
+    --total-headphones: calc(
+        var(--price-headphones) * var(--qty-headphones)
+    );
+
+    --total-earbuds: calc(
+        var(--price-earbuds) * var(--qty-earbuds)
+    );
+
+    --total-smartphone: calc(
+        var(--price-smartphone) * var(--qty-smartphone)
+    );
+
+    --total-tablet: calc(
+        var(--price-tablet) * var(--qty-tablet)
+    );
+
+    --total-laptop: calc(
+        var(--price-laptop) * var(--qty-laptop)
+    );
+
+    --total-monitor: calc(
+        var(--price-monitor) * var(--qty-monitor)
+    );
+
+    --total-smartwatch: calc(
+        var(--price-smartwatch) * var(--qty-smartwatch)
+    );
+
+    --total-fitness-band: calc(
+        var(--price-fitness-band) * var(--qty-fitness-band)
+    );
+
+    --total-keyboard: calc(
+        var(--price-keyboard) * var(--qty-keyboard)
+    );
+
+    --total-mouse: calc(
+        var(--price-mouse) * var(--qty-mouse)
+    );
+
+    --total-speaker: calc(
+        var(--price-speaker) * var(--qty-speaker)
+    );
+
+    --total-powerbank: calc(
+        var(--price-powerbank) * var(--qty-powerbank)
+    );
+}
+
+
+/* =====================================
+   91. CONNECT PRODUCT TOTALS
+===================================== */
+
+.cart-item-headphones {
+    --item-total: var(--total-headphones);
+}
+
+.cart-item-earbuds {
+    --item-total: var(--total-earbuds);
+}
+
+.cart-item-smartphone {
+    --item-total: var(--total-smartphone);
+}
+
+.cart-item-tablet {
+    --item-total: var(--total-tablet);
+}
+
+.cart-item-laptop {
+    --item-total: var(--total-laptop);
+}
+
+.cart-item-monitor {
+    --item-total: var(--total-monitor);
+}
+
+.cart-item-smartwatch {
+    --item-total: var(--total-smartwatch);
+}
+
+.cart-item-fitness-band {
+    --item-total: var(--total-fitness-band);
+}
+
+.cart-item-keyboard {
+    --item-total: var(--total-keyboard);
+}
+
+.cart-item-mouse {
+    --item-total: var(--total-mouse);
+}
+
+.cart-item-speaker {
+    --item-total: var(--total-speaker);
+}
+
+.cart-item-powerbank {
+    --item-total: var(--total-powerbank);
+}
+
+
+/* =====================================
+   92. DISPLAY CALCULATED PRICE
+===================================== */
+
+.cart-total-value {
+    counter-reset: item-price var(--item-total, 0);
+}
+
+.cart-total-value::after {
+    content: "\20B9" counter(item-price);
+}
+
+
+/* =====================================
+   93. PRODUCT TOTAL DESIGN
+===================================== */
+
+.cart-item-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-basis: 100%;
+    width: 100%;
+    gap: 1rem;
+
+    padding: 1rem;
+    margin-top: 0.25rem;
+
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 0.6rem;
+
+    transition: border-color 0.25s ease;
+}
+
+.cart-total-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.cart-total-value {
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cart-item-total:hover {
+    border-color: var(--primary);
+}
+
+
+/* =====================================
+   94. PRODUCT TOTAL RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .cart-item-total {
+        padding: 0.8rem;
+    }
+
+    .cart-total-value {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cart-item-total {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .cart-total-label {
+        font-size: 0.75rem;
+    }
+
+    .cart-total-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* =====================================
+   95. AUTOMATIC CART ITEM COUNT
+===================================== */
+
+body {
+    --cart-count: calc(
+        var(--qty-headphones) +
+        var(--qty-earbuds) +
+        var(--qty-smartphone) +
+        var(--qty-tablet) +
+        var(--qty-laptop) +
+        var(--qty-monitor) +
+        var(--qty-smartwatch) +
+        var(--qty-fitness-band) +
+        var(--qty-keyboard) +
+        var(--qty-mouse) +
+        var(--qty-speaker) +
+        var(--qty-powerbank)
+    );
+}
+
+
+/* =====================================
+   96. NAVIGATION CART COUNTER
+===================================== */
+
+.cart-count {
+    counter-reset: cart-items var(--cart-count, 0);
+
+    min-width: 1.5rem;
+    width: auto;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary);
+    color: var(--background);
+
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cart-count::after {
+    content: counter(cart-items);
+}
+
+
+/* =====================================
+   97. AUTOMATIC SUBTOTAL CALCULATION
+===================================== */
+
+body {
+    --subtotal: calc(
+        var(--total-headphones) +
+        var(--total-earbuds) +
+        var(--total-smartphone) +
+        var(--total-tablet) +
+        var(--total-laptop) +
+        var(--total-monitor) +
+        var(--total-smartwatch) +
+        var(--total-fitness-band) +
+        var(--total-keyboard) +
+        var(--total-mouse) +
+        var(--total-speaker) +
+        var(--total-powerbank)
+    );
+}
+
+
+/* =====================================
+   98. AUTOMATIC SHIPPING CALCULATION
+===================================== */
+
+/*
+    Empty cart: Rs. 0
+    Order up to Rs. 999: Rs. 99
+    Order above Rs. 999: Free
+*/
+
+body {
+    --shipping: calc(
+        99 *
+        clamp(0, var(--cart-count), 1) *
+        clamp(0, calc(1000 - var(--subtotal)), 1)
+    );
+}
+
+
+/* =====================================
+   99. FINAL TOTAL CALCULATION
+===================================== */
+
+body {
+    --final-total: calc(
+        var(--subtotal) + var(--shipping)
+    );
+}
+
+
+/* =====================================
+   100. DISPLAY SUBTOTAL
+===================================== */
+
+.subtotal-value {
+    counter-reset: subtotal var(--subtotal, 0);
+
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.subtotal-value::after {
+    content: "\20B9" counter(subtotal);
+}
+
+
+/* =====================================
+   101. DISPLAY SHIPPING CHARGES
+===================================== */
+
+.shipping-value {
+    counter-reset: shipping var(--shipping, 0);
+
+    color: var(--text);
+    font-weight: 600;
+}
+
+.shipping-value::after {
+    content: "\20B9" counter(shipping);
+}
+
+
+/* =====================================
+   102. DISPLAY FINAL TOTAL
+===================================== */
+
+.final-total-value {
+    counter-reset: final-price var(--final-total, 0);
+
+    color: var(--primary);
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.final-total-value::after {
+    content: "\20B9" counter(final-price);
+}
+
+
+/* =====================================
+   103. SHIPPING INFORMATION
+===================================== */
+
+.shipping-message {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--success);
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 0.6rem;
+
+    padding: 0.85rem;
+    margin-bottom: 1.5rem;
+
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.shipping-message i {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   104. ORDER SUMMARY IMPROVEMENTS
+===================================== */
+
+.order-summary {
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
+}
+
+.order-summary:hover {
+    border-color: var(--primary);
+}
+
+.summary-row {
+    padding: 0.4rem 0;
+}
+
+.summary-row strong {
+    white-space: nowrap;
+}
+
+.summary-total {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 0.6rem;
+
+    padding: 1rem;
+}
+
+.summary-total strong {
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   105. ORDER SUMMARY RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .final-total-value {
+        font-size: 1.3rem;
+    }
+
+    .summary-total {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .summary-row {
+        font-size: 0.85rem;
+    }
+
+    .summary-total {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+
+    .final-total-value {
+        font-size: 1.2rem;
+    }
+
+    .shipping-message {
+        font-size: 0.7rem;
+    }
+}
